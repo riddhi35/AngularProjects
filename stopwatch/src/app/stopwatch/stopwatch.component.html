@@ -1,0 +1,32 @@
+<div class="stopwatch-container">
+  <h1>⏱ Stopwatch</h1>
+
+  <!-- Time Display -->
+  <div class="time">
+    {{ elapsedTime | number:'1.1-1' }} s
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="start" (click)="startStopwatch()">
+      {{ isRunning ? 'Pause' : 'Start' }}
+    </button>
+
+    <button class="reset" (click)="reset()">Reset</button>
+
+    <!-- Remove this if you don't want lap -->
+    <button class="lap" (click)="lap()" [disabled]="!isRunning">
+      Lap
+    </button>
+  </div>
+
+  <!-- Lap List -->
+  <div class="laps" *ngIf="laps.length > 0">
+    <h3>Laps</h3>
+    <ul>
+      <li *ngFor="let lap of laps; let i = index">
+        Lap {{ i + 1 }} - {{ lap | number:'1.1-1' }} s
+      </li>
+    </ul>
+  </div>
+</div>
