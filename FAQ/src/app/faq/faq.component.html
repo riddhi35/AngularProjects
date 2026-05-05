@@ -1,0 +1,23 @@
+<section class="faq-section">
+  <div class="faq-card">
+    <h1>Frequently Asked Questions</h1>
+    <p class="subtitle">Quick answers about Angular basics</p>
+
+    <div class="faq-list">
+      <div
+        class="faq-item"
+        *ngFor="let faq of faqs; let i = index"
+        [class.active]="faq.open"
+      >
+        <button class="faq-question" (click)="toggleFaq(i)">
+          <span>{{ faq.question }}</span>
+          <span class="icon">{{ faq.open ? '−' : '+' }}</span>
+        </button>
+
+        <div class="faq-answer" *ngIf="faq.open" @faqAnimation>
+          {{ faq.answer }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
